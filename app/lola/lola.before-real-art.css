@@ -1,0 +1,708 @@
+.lola-page {
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at top left, rgba(139, 92, 246, 0.28), transparent 36%),
+    radial-gradient(circle at bottom right, rgba(169, 255, 89, 0.18), transparent 32%),
+    #171316;
+  color: #f8f5ff;
+  padding: 28px 44px;
+}
+
+.lola-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 70px;
+}
+
+.lola-nav {
+  display: flex;
+  gap: 24px;
+  align-items: center;
+}
+
+.lola-nav a {
+  color: #d9d0e8;
+  text-decoration: none;
+  font-size: 14px;
+}
+
+.lola-nav a:hover {
+  color: #b7ff61;
+}
+
+.lola-hero {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 56px;
+  align-items: center;
+}
+
+.lola-copy {
+  max-width: 690px;
+}
+
+.eyebrow {
+  color: #b7ff61;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  font-size: 12px;
+  font-weight: 700;
+  margin-bottom: 22px;
+}
+
+.lola-copy h1 {
+  font-size: clamp(44px, 6vw, 82px);
+  line-height: 0.94;
+  letter-spacing: -0.055em;
+  margin: 0;
+}
+
+.lola-copy h1 span {
+  color: #b7ff61;
+}
+
+.lola-description {
+  color: #d8d1df;
+  font-size: 18px;
+  line-height: 1.6;
+  margin-top: 28px;
+  max-width: 620px;
+}
+
+.lola-actions {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-top: 34px;
+}
+
+.lola-actions button {
+  border: none;
+  border-radius: 999px;
+  padding: 14px 26px;
+  background: #b7ff61;
+  color: #171316;
+  font-weight: 800;
+  cursor: pointer;
+  transition: transform 0.2s ease, filter 0.2s ease;
+}
+
+.lola-actions button:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.04);
+}
+
+.status-pill {
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 999px;
+  padding: 12px 18px;
+  color: #e8dfff;
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.status-pill.listening {
+  border-color: rgba(183, 255, 97, 0.7);
+}
+
+.status-pill.thinking {
+  border-color: rgba(139, 92, 246, 0.9);
+}
+
+.status-pill.speaking {
+  border-color: rgba(255, 83, 218, 0.8);
+}
+
+.lola-avatar-card {
+  min-height: 560px;
+  border-radius: 36px;
+  background:
+    linear-gradient(145deg, rgba(255, 255, 255, 0.11), rgba(255, 255, 255, 0.03)),
+    rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 28px;
+  overflow: hidden;
+  position: relative;
+}
+
+.lola-avatar-card::before {
+  content: "";
+  position: absolute;
+  width: 420px;
+  height: 420px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(139, 92, 246, 0.48), transparent 68%);
+  filter: blur(8px);
+}
+
+.avatar-orb {
+  width: 310px;
+  height: 310px;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 35% 28%, #f7c3a1, #a46d57 58%, #5b3b56);
+  position: relative;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 0 80px rgba(139, 92, 246, 0.45);
+  z-index: 1;
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+.avatar-orb.listening {
+  transform: scale(1.03);
+  box-shadow: 0 0 90px rgba(183, 255, 97, 0.45);
+}
+
+.avatar-orb.thinking {
+  animation: pulseThinking 1.5s infinite ease-in-out;
+}
+
+.avatar-orb.speaking {
+  animation: pulseSpeaking 0.8s infinite ease-in-out;
+  box-shadow: 0 0 100px rgba(255, 83, 218, 0.4);
+}
+
+.avatar-face {
+  width: 190px;
+  height: 220px;
+  border-radius: 42% 42% 48% 48%;
+  background: linear-gradient(180deg, #c78568, #8d5947);
+  position: relative;
+}
+
+.avatar-headphones {
+  position: absolute;
+  left: -26px;
+  right: -26px;
+  top: 34px;
+  height: 80px;
+  border: 10px solid #eee8ff;
+  border-bottom: none;
+  border-radius: 90px 90px 0 0;
+}
+
+.avatar-eyes {
+  display: flex;
+  justify-content: center;
+  gap: 38px;
+  padding-top: 92px;
+}
+
+.avatar-eyes span {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #21171a;
+}
+
+.avatar-mouth {
+  width: 46px;
+  height: 16px;
+  border-radius: 0 0 32px 32px;
+  background: #3a1f28;
+  margin: 34px auto 0;
+}
+
+.avatar-orb.speaking .avatar-mouth {
+  animation: mouthSpeaking 0.35s infinite alternate ease-in-out;
+}
+
+.avatar-caption {
+  z-index: 1;
+  text-align: center;
+}
+
+.avatar-caption strong {
+  display: block;
+  font-size: 34px;
+  letter-spacing: -0.04em;
+  color: #b7ff61;
+}
+
+.avatar-caption span {
+  display: block;
+  color: #d8d1df;
+  margin-top: 6px;
+}
+
+.lola-panel {
+  margin-top: 46px;
+  max-width: 100%;
+  border-radius: 24px;
+  padding: 24px 28px;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.panel-label {
+  color: #b7ff61;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-size: 11px;
+  font-weight: 800;
+  margin: 0 0 12px;
+}
+
+.lola-panel p:last-child {
+  color: #f4efff;
+  font-size: 17px;
+  line-height: 1.6;
+  margin: 0;
+}
+
+@keyframes pulseThinking {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.035);
+  }
+}
+
+@keyframes pulseSpeaking {
+  0%, 100% {
+    transform: scale(1.01);
+  }
+  50% {
+    transform: scale(1.06);
+  }
+}
+
+@keyframes mouthSpeaking {
+  from {
+    height: 10px;
+  }
+  to {
+    height: 28px;
+  }
+}
+
+@media (max-width: 900px) {
+  .lola-page {
+    padding: 24px;
+  }
+
+  .lola-hero {
+    grid-template-columns: 1fr;
+  }
+
+  .lola-avatar-card {
+    min-height: 420px;
+  }
+
+  .avatar-orb {
+    width: 240px;
+    height: 240px;
+  }
+
+  .avatar-face {
+    transform: scale(0.78);
+  }
+}
+
+.lola-panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 18px;
+}
+
+.panel-status {
+  color: #f4efff;
+  font-size: 16px;
+  line-height: 1.5;
+  margin: 0;
+}
+
+.lola-panel-transcript {
+  color: #d8d1df;
+  font-size: 16px;
+  line-height: 1.65;
+  margin: 0;
+}
+
+.lola-panel-action {
+  border: none;
+  border-radius: 999px;
+  padding: 12px 20px;
+  background: #b7ff61;
+  color: #171316;
+  font-weight: 800;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: transform 0.2s ease, filter 0.2s ease;
+}
+
+.lola-panel-action:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.04);
+}
+
+.status-pill.connecting {
+  border-color: rgba(183, 255, 97, 0.7);
+}
+
+.status-pill.error {
+  border-color: rgba(255, 93, 93, 0.9);
+  color: #ffb4b4;
+}
+
+@media (max-width: 720px) {
+  .lola-panel-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+
+/* ============================= */
+/* Lola Avatar Motion Layer      */
+/* ============================= */
+
+.avatar-stage {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 360px;
+  height: 360px;
+  z-index: 1;
+}
+
+.avatar-aura {
+  position: absolute;
+  width: 330px;
+  height: 330px;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle, rgba(183, 255, 97, 0.18), transparent 62%),
+    radial-gradient(circle, rgba(139, 92, 246, 0.22), transparent 72%);
+  filter: blur(8px);
+  opacity: 0.9;
+  animation: lolaAuraIdle 4.8s infinite ease-in-out;
+}
+
+.avatar-aura.connecting,
+.avatar-aura.thinking {
+  animation: lolaAuraThinking 1.8s infinite ease-in-out;
+}
+
+.avatar-aura.listening {
+  background:
+    radial-gradient(circle, rgba(183, 255, 97, 0.32), transparent 62%),
+    radial-gradient(circle, rgba(139, 92, 246, 0.16), transparent 72%);
+}
+
+.avatar-aura.speaking {
+  background:
+    radial-gradient(circle, rgba(255, 83, 218, 0.24), transparent 62%),
+    radial-gradient(circle, rgba(183, 255, 97, 0.18), transparent 72%);
+  animation: lolaAuraSpeaking 0.9s infinite ease-in-out;
+}
+
+.avatar-character {
+  position: relative;
+  z-index: 2;
+  transform-origin: center bottom;
+  animation: lolaBodyIdle 5.2s infinite ease-in-out;
+}
+
+.avatar-character.listening {
+  animation: lolaBodyListening 2.6s infinite ease-in-out;
+}
+
+.avatar-character.thinking,
+.avatar-character.connecting {
+  animation: lolaBodyThinking 2s infinite ease-in-out;
+}
+
+.avatar-character.speaking {
+  animation: lolaBodySpeaking 1.05s infinite ease-in-out;
+}
+
+.avatar-brow {
+  position: absolute;
+  top: 76px;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: center;
+  gap: 34px;
+  pointer-events: none;
+}
+
+.avatar-brow span {
+  width: 30px;
+  height: 5px;
+  border-radius: 999px;
+  background: rgba(42, 25, 29, 0.75);
+  transform-origin: center;
+}
+
+.avatar-orb.listening .avatar-brow span:first-child {
+  transform: rotate(-4deg) translateY(-1px);
+}
+
+.avatar-orb.listening .avatar-brow span:last-child {
+  transform: rotate(4deg) translateY(-1px);
+}
+
+.avatar-orb.thinking .avatar-brow span:first-child,
+.avatar-orb.connecting .avatar-brow span:first-child {
+  transform: rotate(-8deg) translateY(-2px);
+}
+
+.avatar-orb.thinking .avatar-brow span:last-child,
+.avatar-orb.connecting .avatar-brow span:last-child {
+  transform: rotate(8deg) translateY(1px);
+}
+
+.avatar-eyes span {
+  transform-origin: center;
+  animation: lolaBlink 5.8s infinite;
+}
+
+.avatar-eyes span:last-child {
+  animation-delay: 0.04s;
+}
+
+.avatar-orb.listening .avatar-eyes span {
+  transform: scaleY(1.08);
+}
+
+.avatar-orb.thinking .avatar-eyes {
+  transform: translateX(5px);
+}
+
+.avatar-orb.speaking .avatar-eyes span {
+  animation-duration: 4.2s;
+}
+
+.avatar-mouth-area {
+  display: flex;
+  justify-content: center;
+  margin-top: 31px;
+}
+
+.avatar-mouth {
+  transform-origin: center top;
+  transition:
+    height 0.18s ease,
+    width 0.18s ease,
+    border-radius 0.18s ease,
+    transform 0.18s ease;
+}
+
+.avatar-orb.idle .avatar-mouth,
+.avatar-orb.listening .avatar-mouth {
+  width: 42px;
+  height: 8px;
+  border-radius: 999px;
+}
+
+.avatar-orb.connecting .avatar-mouth,
+.avatar-orb.thinking .avatar-mouth {
+  width: 34px;
+  height: 10px;
+  border-radius: 999px;
+  transform: translateX(3px);
+}
+
+.avatar-orb.speaking .avatar-mouth {
+  width: 48px;
+  height: 18px;
+  border-radius: 8px 8px 28px 28px;
+  animation: lolaMouthTalk 0.28s infinite alternate ease-in-out;
+}
+
+.avatar-listening-ring {
+  position: absolute;
+  inset: -12px;
+  border-radius: 50%;
+  border: 1px solid rgba(183, 255, 97, 0);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.avatar-orb.listening .avatar-listening-ring {
+  opacity: 1;
+  border-color: rgba(183, 255, 97, 0.42);
+  animation: lolaListeningRing 1.7s infinite ease-out;
+}
+
+.avatar-speaking-wave {
+  position: absolute;
+  width: 82px;
+  height: 82px;
+  right: -18px;
+  top: 118px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 83, 218, 0);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.avatar-orb.speaking .avatar-speaking-wave {
+  opacity: 1;
+  border-color: rgba(255, 83, 218, 0.46);
+  animation: lolaSpeakingWave 1s infinite ease-out;
+}
+
+.avatar-orb.speaking .wave-two {
+  animation-delay: 0.35s;
+}
+
+.avatar-state-error .avatar-aura {
+  background: radial-gradient(circle, rgba(255, 93, 93, 0.22), transparent 68%);
+}
+
+.avatar-state-error .avatar-orb {
+  box-shadow: 0 0 80px rgba(255, 93, 93, 0.22);
+}
+
+/* ============================= */
+/* Lola Avatar Keyframes         */
+/* ============================= */
+
+@keyframes lolaBodyIdle {
+  0%, 100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-7px) rotate(0.5deg);
+  }
+}
+
+@keyframes lolaBodyListening {
+  0%, 100% {
+    transform: translateY(-2px) rotate(-1.5deg) scale(1.01);
+  }
+  50% {
+    transform: translateY(-8px) rotate(-2.2deg) scale(1.025);
+  }
+}
+
+@keyframes lolaBodyThinking {
+  0%, 100% {
+    transform: translateY(-2px) rotate(0.8deg);
+  }
+  50% {
+    transform: translateY(-6px) rotate(-0.8deg);
+  }
+}
+
+@keyframes lolaBodySpeaking {
+  0%, 100% {
+    transform: translateY(-3px) rotate(-0.4deg) scale(1.01);
+  }
+  50% {
+    transform: translateY(-9px) rotate(0.8deg) scale(1.035);
+  }
+}
+
+@keyframes lolaBlink {
+  0%, 88%, 92%, 100% {
+    transform: scaleY(1);
+  }
+  90% {
+    transform: scaleY(0.08);
+  }
+}
+
+@keyframes lolaMouthTalk {
+  0% {
+    height: 8px;
+    width: 38px;
+    transform: translateY(0) scaleX(0.92);
+  }
+  45% {
+    height: 25px;
+    width: 44px;
+    transform: translateY(1px) scaleX(1.04);
+  }
+  100% {
+    height: 34px;
+    width: 50px;
+    transform: translateY(2px) scaleX(0.98);
+  }
+}
+
+@keyframes lolaAuraIdle {
+  0%, 100% {
+    opacity: 0.72;
+    transform: scale(0.98);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.05);
+  }
+}
+
+@keyframes lolaAuraThinking {
+  0%, 100% {
+    opacity: 0.58;
+    transform: scale(0.96) rotate(0deg);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.08) rotate(4deg);
+  }
+}
+
+@keyframes lolaAuraSpeaking {
+  0%, 100% {
+    opacity: 0.74;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.12);
+  }
+}
+
+@keyframes lolaListeningRing {
+  0% {
+    transform: scale(0.94);
+    opacity: 0.6;
+  }
+  100% {
+    transform: scale(1.16);
+    opacity: 0;
+  }
+}
+
+@keyframes lolaSpeakingWave {
+  0% {
+    transform: scale(0.45);
+    opacity: 0.65;
+  }
+  100% {
+    transform: scale(1.35);
+    opacity: 0;
+  }
+}
+
+@media (max-width: 900px) {
+  .avatar-stage {
+    width: 280px;
+    height: 280px;
+  }
+
+  .avatar-aura {
+    width: 260px;
+    height: 260px;
+  }
+}
+
+/* Audio-driven mouth control */
+.avatar-orb.speaking .avatar-mouth {
+  animation: none;
+}
+
+.avatar-mouth {
+  will-change: width, height, transform;
+}

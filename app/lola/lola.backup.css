@@ -1,0 +1,361 @@
+.lola-page {
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at top left, rgba(139, 92, 246, 0.28), transparent 36%),
+    radial-gradient(circle at bottom right, rgba(169, 255, 89, 0.18), transparent 32%),
+    #171316;
+  color: #f8f5ff;
+  padding: 28px 44px;
+}
+
+.lola-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 70px;
+}
+
+.lola-nav {
+  display: flex;
+  gap: 24px;
+  align-items: center;
+}
+
+.lola-nav a {
+  color: #d9d0e8;
+  text-decoration: none;
+  font-size: 14px;
+}
+
+.lola-nav a:hover {
+  color: #b7ff61;
+}
+
+.lola-hero {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 56px;
+  align-items: center;
+}
+
+.lola-copy {
+  max-width: 690px;
+}
+
+.eyebrow {
+  color: #b7ff61;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  font-size: 12px;
+  font-weight: 700;
+  margin-bottom: 22px;
+}
+
+.lola-copy h1 {
+  font-size: clamp(44px, 6vw, 82px);
+  line-height: 0.94;
+  letter-spacing: -0.055em;
+  margin: 0;
+}
+
+.lola-copy h1 span {
+  color: #b7ff61;
+}
+
+.lola-description {
+  color: #d8d1df;
+  font-size: 18px;
+  line-height: 1.6;
+  margin-top: 28px;
+  max-width: 620px;
+}
+
+.lola-actions {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-top: 34px;
+}
+
+.lola-actions button {
+  border: none;
+  border-radius: 999px;
+  padding: 14px 26px;
+  background: #b7ff61;
+  color: #171316;
+  font-weight: 800;
+  cursor: pointer;
+  transition: transform 0.2s ease, filter 0.2s ease;
+}
+
+.lola-actions button:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.04);
+}
+
+.status-pill {
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 999px;
+  padding: 12px 18px;
+  color: #e8dfff;
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.status-pill.listening {
+  border-color: rgba(183, 255, 97, 0.7);
+}
+
+.status-pill.thinking {
+  border-color: rgba(139, 92, 246, 0.9);
+}
+
+.status-pill.speaking {
+  border-color: rgba(255, 83, 218, 0.8);
+}
+
+.lola-avatar-card {
+  min-height: 560px;
+  border-radius: 36px;
+  background:
+    linear-gradient(145deg, rgba(255, 255, 255, 0.11), rgba(255, 255, 255, 0.03)),
+    rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 28px;
+  overflow: hidden;
+  position: relative;
+}
+
+.lola-avatar-card::before {
+  content: "";
+  position: absolute;
+  width: 420px;
+  height: 420px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(139, 92, 246, 0.48), transparent 68%);
+  filter: blur(8px);
+}
+
+.avatar-orb {
+  width: 310px;
+  height: 310px;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 35% 28%, #f7c3a1, #a46d57 58%, #5b3b56);
+  position: relative;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 0 80px rgba(139, 92, 246, 0.45);
+  z-index: 1;
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+.avatar-orb.listening {
+  transform: scale(1.03);
+  box-shadow: 0 0 90px rgba(183, 255, 97, 0.45);
+}
+
+.avatar-orb.thinking {
+  animation: pulseThinking 1.5s infinite ease-in-out;
+}
+
+.avatar-orb.speaking {
+  animation: pulseSpeaking 0.8s infinite ease-in-out;
+  box-shadow: 0 0 100px rgba(255, 83, 218, 0.4);
+}
+
+.avatar-face {
+  width: 190px;
+  height: 220px;
+  border-radius: 42% 42% 48% 48%;
+  background: linear-gradient(180deg, #c78568, #8d5947);
+  position: relative;
+}
+
+.avatar-headphones {
+  position: absolute;
+  left: -26px;
+  right: -26px;
+  top: 34px;
+  height: 80px;
+  border: 10px solid #eee8ff;
+  border-bottom: none;
+  border-radius: 90px 90px 0 0;
+}
+
+.avatar-eyes {
+  display: flex;
+  justify-content: center;
+  gap: 38px;
+  padding-top: 92px;
+}
+
+.avatar-eyes span {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #21171a;
+}
+
+.avatar-mouth {
+  width: 46px;
+  height: 16px;
+  border-radius: 0 0 32px 32px;
+  background: #3a1f28;
+  margin: 34px auto 0;
+}
+
+.avatar-orb.speaking .avatar-mouth {
+  animation: mouthSpeaking 0.35s infinite alternate ease-in-out;
+}
+
+.avatar-caption {
+  z-index: 1;
+  text-align: center;
+}
+
+.avatar-caption strong {
+  display: block;
+  font-size: 34px;
+  letter-spacing: -0.04em;
+  color: #b7ff61;
+}
+
+.avatar-caption span {
+  display: block;
+  color: #d8d1df;
+  margin-top: 6px;
+}
+
+.lola-panel {
+  margin-top: 46px;
+  max-width: 100%;
+  border-radius: 24px;
+  padding: 24px 28px;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.panel-label {
+  color: #b7ff61;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-size: 11px;
+  font-weight: 800;
+  margin: 0 0 12px;
+}
+
+.lola-panel p:last-child {
+  color: #f4efff;
+  font-size: 17px;
+  line-height: 1.6;
+  margin: 0;
+}
+
+@keyframes pulseThinking {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.035);
+  }
+}
+
+@keyframes pulseSpeaking {
+  0%, 100% {
+    transform: scale(1.01);
+  }
+  50% {
+    transform: scale(1.06);
+  }
+}
+
+@keyframes mouthSpeaking {
+  from {
+    height: 10px;
+  }
+  to {
+    height: 28px;
+  }
+}
+
+@media (max-width: 900px) {
+  .lola-page {
+    padding: 24px;
+  }
+
+  .lola-hero {
+    grid-template-columns: 1fr;
+  }
+
+  .lola-avatar-card {
+    min-height: 420px;
+  }
+
+  .avatar-orb {
+    width: 240px;
+    height: 240px;
+  }
+
+  .avatar-face {
+    transform: scale(0.78);
+  }
+}
+
+.lola-panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 18px;
+}
+
+.panel-status {
+  color: #f4efff;
+  font-size: 16px;
+  line-height: 1.5;
+  margin: 0;
+}
+
+.lola-panel-transcript {
+  color: #d8d1df;
+  font-size: 16px;
+  line-height: 1.65;
+  margin: 0;
+}
+
+.lola-panel-action {
+  border: none;
+  border-radius: 999px;
+  padding: 12px 20px;
+  background: #b7ff61;
+  color: #171316;
+  font-weight: 800;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: transform 0.2s ease, filter 0.2s ease;
+}
+
+.lola-panel-action:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.04);
+}
+
+.status-pill.connecting {
+  border-color: rgba(183, 255, 97, 0.7);
+}
+
+.status-pill.error {
+  border-color: rgba(255, 93, 93, 0.9);
+  color: #ffb4b4;
+}
+
+@media (max-width: 720px) {
+  .lola-panel-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
